@@ -5,13 +5,15 @@
   "description": "خدماتي — تطبيق آيفون (Capacitor)",
   "scripts": {
     "build": "rm -rf www && mkdir -p www && cp ../index.html ../privacy.html ../support.html ../config.js www/ && cp -r ../fonts www/fonts",
-    "assets": "capacitor-assets generate --ios --iconBackgroundColor '#1d56c9' --splashBackgroundColor '#1d56c9' --splashBackgroundColorDark '#0e2a66'"
+    "assets": "capacitor-assets generate --ios --iconBackgroundColor '#1d56c9' --splashBackgroundColor '#1d56c9' --splashBackgroundColorDark '#0e2a66'",
+    "assets:android": "capacitor-assets generate --android --iconBackgroundColor '#1d56c9' --iconBackgroundColorDark '#1d56c9' --splashBackgroundColor '#1d56c9' --splashBackgroundColorDark '#0e2a66'"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0",
     "@capacitor/ios": "^7.0.0",
     "@capacitor/app": "^7.0.0",
-    "@capacitor-community/in-app-review": "^7.0.1"
+    "@capacitor-community/in-app-review": "^7.0.1",
+    "@capacitor/android": "^7.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0",

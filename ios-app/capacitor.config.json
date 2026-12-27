@@ -6,5 +6,8 @@
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#eef2f5"
+  },
+  "android": {
+    "backgroundColor": "#eef2f5"
   }
 }

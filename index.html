@@ -209,7 +209,7 @@ body{background:var(--bg);background-image:radial-gradient(var(--line) 1px,trans
 .eg .btn{margin-bottom:12px}
 
 /* خط الآيفون (SF Arabic) لكل التطبيق */
-:root:root:root:root:root{--display:-apple-system,"SF Arabic","SF Pro Display",system-ui,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;--body:-apple-system,"SF Arabic","SF Pro Text",system-ui,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
+:root:root:root:root:root:not(.is-android){--display:-apple-system,"SF Arabic","SF Pro Display",system-ui,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;--body:-apple-system,"SF Arabic","SF Pro Text",system-ui,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
 html,body,button,input,select,textarea{font-family:var(--body)}
 </style>
 </head>
@@ -271,6 +271,7 @@ function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('sho
 const digits = v => String(v || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
 const normPhone = p => { let d = digits(p).replace(/\D/g, ''); if(d.startsWith('00')) d = d.slice(2); if(/^[79]\d{7}$/.test(d)) d = '968' + d; return d; };
 const Cap = window.Capacitor, NATIVE = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
+if(Cap && Cap.getPlatform && Cap.getPlatform() === 'android') document.documentElement.classList.add('is-android');
 const CONTACT = window.KH_CONTACT || 'design.omani1@gmail.com';
 
 /* ---------------- اللغة / Language ---------------- */
