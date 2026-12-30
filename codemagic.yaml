@@ -160,7 +160,7 @@ workflows:
           # شهادة المفتاح (عامة، مو سرية) — تنرفع لجوجل لو طلبنا «إعادة تعيين مفتاح الرفع»
           keytool -export -rfc -keystore "$CM_KEYSTORE_PATH" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS" -file "$CM_BUILD_DIR/upload_certificate.pem"
           cp "$CM_BUILD_DIR/upload_certificate.pem" ./upload_certificate.pem 2>/dev/null || true
-          head -1 "$CM_BUILD_DIR/upload_certificate.pem"
+          echo "===== انسخ من BEGIN إلى END (شهادة عامة) ====="; cat "$CM_BUILD_DIR/upload_certificate.pem"
     artifacts:
       - upload_certificate.pem
       - ios-app/upload_certificate.pem
